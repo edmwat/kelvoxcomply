@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(python --version; python -c \"import pdfplumber; print\\('pdfplumber ok'\\)\" 2>$null; python -c \"import pypdf; print\\('pypdf ok'\\)\" 2>$null; python -c \"import fitz; print\\('pymupdf ok'\\)\" 2>$null)",
+      "PowerShell(pip install *)",
+      "PowerShell(New-Item *)",
+      "PowerShell(Start-Sleep -Seconds 5; Invoke-RestMethod -Uri \"http://localhost:8000/\" -Method GET)",
+      "PowerShell(Invoke-RestMethod -Uri \"http://localhost:8000/api/v1/mfis/1/dashboard/\" | ConvertTo-Json -Depth 5)",
+      "PowerShell(Start-Sleep -Seconds 4; Invoke-WebRequest -Uri \"http://localhost:5173\" -UseBasicParsing | Select-Object -ExpandProperty StatusCode)",
+      "PowerShell(.\\\\backend\\\\venv\\\\Scripts\\\\python -c \"import weasyprint; print\\('weasyprint ok', weasyprint.__version__\\)\" 2>&1)",
+      "PowerShell(Start-Sleep -Seconds 4; Invoke-RestMethod \"http://localhost:8000/\" | ConvertTo-Json)",
+      "PowerShell(Invoke-WebRequest \"http://localhost:5173/login\" -UseBasicParsing | Select-Object StatusCode)",
+      "Bash(docker-compose build *)",
+      "PowerShell(Start-Process \"http://localhost:5173\")",
+      "Bash(docker-compose ps *)",
+      "Bash(docker-compose up *)",
+      "Bash(npm install *)",
+      "Bash(git init *)",
+      "Bash(git add *)"
+    ]
+  }
+}

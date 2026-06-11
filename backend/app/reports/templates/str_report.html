@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  @page { size: A4; margin: 18mm 16mm 20mm 16mm; }
+
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 9.5pt;
+    color: #1a1a1a;
+    line-height: 1.5;
+  }
+
+  h1 { font-size: 13pt; color: #7b0000; margin-bottom: 2px; margin-top: 0; }
+  h2 { font-size: 10.5pt; color: #7b0000; border-bottom: 1px solid #f5c2c2;
+       padding-bottom: 3px; margin: 18px 0 8px; }
+  h3 { font-size: 9.5pt; color: #333; margin: 12px 0 5px; }
+  p  { margin: 0 0 6px; }
+
+  .header-table { width: 100%; border-bottom: 3px solid #7b0000; margin-bottom: 12px; padding-bottom: 8px; }
+  .brand { font-size: 11pt; font-weight: bold; color: #7b0000; }
+  .meta  { font-size: 8pt; color: #555; text-align: right; }
+
+  .ref-box {
+    background: #fff3f3; border: 1px solid #f5c2c2; border-radius: 4px;
+    padding: 8px 14px; margin-bottom: 14px; font-size: 9pt;
+  }
+  .ref-box strong { color: #7b0000; }
+
+  .info-table { width: 100%; border-collapse: collapse; margin-bottom: 14px;
+                background: #fff8f8; border: 1px solid #f5c2c2; }
+  .info-table td { padding: 5px 10px; border-bottom: 1px solid #fde8e8; font-size: 9pt; }
+  .info-label { font-weight: bold; width: 38%; color: #7b0000; }
+
+  .data-table { width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 8.5pt; }
+  .data-table thead tr { background: #7b0000; color: #fff; }
+  .data-table thead th { padding: 6px 8px; text-align: left; font-weight: bold; }
+  .data-table tbody tr.even { background: #fff8f8; }
+  .data-table tbody tr.odd  { background: #ffffff; }
+  .data-table td  { padding: 5px 8px; border-bottom: 1px solid #fde8e8; }
+  .data-table tfoot td { background: #fde8e8; font-weight: bold; border-top: 2px solid #7b0000; }
+
+  .right  { text-align: right; }
+  .center { text-align: center; }
+  .red    { color: #c0392b; font-weight: bold; }
+  .page-break { page-break-before: always; }
+
+  .flag-badge {
+    display: inline-block; background: #dc3545; color: #fff;
+    font-size: 7.5pt; padding: 1px 7px; border-radius: 8px; font-weight: bold;
+  }
+
+  .narrative-box {
+    background: #fff8f8; border: 1px solid #f5c2c2; border-left: 4px solid #7b0000;
+    border-radius: 3px; padding: 10px 14px; margin-bottom: 14px; font-size: 9pt;
+  }
+
+  .sig-table { width: 100%; border-top: 1px dashed #999; margin-top: 28px; padding-top: 10px; }
+  .sig-cell { vertical-align: top; width: 33%; padding-right: 20px; }
+  .sig-line { border-top: 1px solid #333; margin-top: 28px; font-size: 8pt; color: #555; padding-top: 3px; }
+
+  .note { margin-top: 14px; font-size: 7.5pt; color: #777;
+          background: #fff8f8; border-left: 3px solid #7b0000; padding: 6px 10px; }
+
+  .warning-box {
+    background: #fff3cd; border: 1px solid #ffc107; border-radius: 4px;
+    padding: 8px 14px; margin-bottom: 14px; font-size: 8.5pt; color: #856404;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<table class="header-table" cellpadding="0" cellspacing="0">
+  <tr>
+    <td>
+      <div class="brand">KelvoxComply</div>
+      <div style="font-size:7.5pt;color:#777;">AI-Powered AML Compliance</div>
+    </td>
+    <td class="meta">
+      Generated: {{ generated_at }}<br/>
+      CONFIDENTIAL &mdash; FRC Submission Document
+    </td>
+  </tr>
+</table>
+
+<h1>Suspicious Transaction Report (STR)</h1>
+<p style="font-size:8.5pt;color:#555;margin-bottom:10px;">
+  Prepared for submission to the Financial Reporting Centre (FRC) of Kenya pursuant to
+  the Proceeds of Crime and Anti-Money Laundering Act (POCAMLA), 2009 and the
+  Prevention of Terrorism Act, 2012.
+</p>
+
+<div class="ref-box">
+  <strong>STR Reference:</strong> {{ str_reference }} &nbsp;&nbsp;
+  <strong>Report Date:</strong> {{ report_date }} &nbsp;&nbsp;
+  <strong>Transactions Reported:</strong> {{ total_flagged }} &nbsp;&nbsp;
+  <strong>48-Hour Deadline:</strong> <span class="red">{{ deadline_date }}</span>
+</div>
+
+<div class="warning-box">
+  <strong>IMPORTANT:</strong> This report must be submitted to the Financial Reporting Centre within
+  <strong>48 hours</strong> of detection. Failure to report is an offence under Section 44 of POCAMLA.
+  FRC Portal: <em>https://goaml.frc.go.ke</em> &nbsp; FRC Hotline: <em>+254 20 286 1000</em>
+</div>
+
+
+<!-- SECTION 1 — REPORTING INSTITUTION -->
+<h2>Section 1 &mdash; Reporting Institution Details</h2>
+<table class="info-table" cellpadding="0" cellspacing="0">
+  <tr><td class="info-label">Institution Name</td><td>{{ mfi_name }}</td></tr>
+  <tr><td class="info-label">CBK License Number</td><td>{{ cbk_license }}</td></tr>
+  <tr><td class="info-label">Contact Email</td><td>{{ contact_email }}</td></tr>
+  <tr><td class="info-label">Report Prepared By</td><td>KelvoxComply AML Module</td></tr>
+  <tr><td class="info-label">Date of Detection</td><td>{{ detection_date }}</td></tr>
+</table>
+
+
+<!-- SECTION 2 — SUMMARY OF SUSPICIOUS ACTIVITY -->
+<h2>Section 2 &mdash; Summary of Suspicious Activity</h2>
+
+<table class="data-table" cellpadding="0" cellspacing="0">
+  <thead>
+    <tr>
+      <th>Flag Category</th>
+      <th class="right">No. of Transactions</th>
+      <th class="right">Total Amount (KES)</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for cat in flag_categories %}
+    <tr class="{{ 'even' if loop.index is even else 'odd' }}">
+      <td>{{ cat.label }}</td>
+      <td class="right">{{ cat.count }}</td>
+      <td class="right red">{{ "{:,.0f}".format(cat.amount) }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+  <tfoot>
+    <tr>
+      <td>TOTAL SUSPICIOUS TRANSACTIONS</td>
+      <td class="right">{{ total_flagged }}</td>
+      <td class="right">{{ "{:,.0f}".format(total_amount) }}</td>
+    </tr>
+  </tfoot>
+</table>
+
+
+<!-- SECTION 3 — TRANSACTION DETAILS -->
+<h2>Section 3 &mdash; Detailed Transaction Schedule</h2>
+
+<table class="data-table" cellpadding="0" cellspacing="0">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Transaction ID</th>
+      <th>Subject Name</th>
+      <th>National ID</th>
+      <th>Date</th>
+      <th>Type</th>
+      <th class="right">Amount (KES)</th>
+      <th>Channel</th>
+      <th>Grounds for Suspicion</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for t in transactions %}
+    <tr class="{{ 'even' if loop.index is even else 'odd' }}">
+      <td>{{ loop.index }}</td>
+      <td style="font-family:monospace;font-size:8pt;">{{ t.transaction_id }}</td>
+      <td>{{ t.borrower_name or 'Unknown' }}</td>
+      <td>{{ t.borrower_id or '&mdash;' }}</td>
+      <td>{{ t.date }}</td>
+      <td style="text-transform:capitalize;">{{ t.type }}</td>
+      <td class="right red">{{ "{:,.0f}".format(t.amount) }}</td>
+      <td style="text-transform:capitalize;">{{ t.channel }}</td>
+      <td style="font-size:8pt;color:#c0392b;">{{ t.flag_reason }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+
+<!-- SECTION 4 — NARRATIVE -->
+<h2>Section 4 &mdash; Reporting Officer Narrative</h2>
+<div class="narrative-box">
+  <p>
+    During routine AML screening of transaction data for the period covered by this report,
+    the KelvoxComply compliance system identified <strong>{{ total_flagged }} transaction(s)</strong>
+    exhibiting characteristics consistent with suspicious financial activity as defined under
+    POCAMLA, 2009.
+  </p>
+  <p style="margin-top:8px;">
+    {% if has_large_cash %}
+    One or more transactions involve large cash amounts at or exceeding KES 1,000,000,
+    triggering mandatory reporting obligations under Section 44 of POCAMLA.
+    {% endif %}
+    {% if has_structuring %}
+    Transaction patterns suggest possible structuring &mdash; multiple transactions
+    positioned just below the KES 1,000,000 reporting threshold, which may indicate
+    deliberate avoidance of reporting obligations.
+    {% endif %}
+    {% if has_rapid_movement %}
+    Rapid sequential transactions by the same individual within a single day have been
+    detected, consistent with layering activity in money laundering schemes.
+    {% endif %}
+  </p>
+  <p style="margin-top:8px;">
+    The institution has taken note of these transactions and submits this report in
+    fulfilment of its obligations under the Anti-Money Laundering and Countering the
+    Financing of Terrorism (AML/CFT) framework.
+  </p>
+</div>
+
+
+<!-- SECTION 5 — SUBJECT PROFILES -->
+<h2>Section 5 &mdash; Subject Profiles</h2>
+<table class="data-table" cellpadding="0" cellspacing="0">
+  <thead>
+    <tr>
+      <th>Subject Name</th>
+      <th>National ID</th>
+      <th class="right">No. of Flagged Txns</th>
+      <th class="right">Total Flagged Amount (KES)</th>
+      <th>Risk Indicators</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for subject in subjects %}
+    <tr class="{{ 'even' if loop.index is even else 'odd' }}">
+      <td>{{ subject.name }}</td>
+      <td>{{ subject.id or '&mdash;' }}</td>
+      <td class="right red">{{ subject.count }}</td>
+      <td class="right red">{{ "{:,.0f}".format(subject.amount) }}</td>
+      <td style="font-size:8pt;color:#c0392b;">{{ subject.reasons }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+
+<!-- CERTIFICATION -->
+<div class="page-break"></div>
+<h2>Certification by Reporting Officer (MLRO)</h2>
+<p style="font-size:9pt;">
+  I, the undersigned Money Laundering Reporting Officer (MLRO) of <strong>{{ mfi_name }}</strong>,
+  hereby certify that this Suspicious Transaction Report has been prepared in good faith based on
+  information available to the institution, and is submitted in compliance with Section 44 of the
+  Proceeds of Crime and Anti-Money Laundering Act (POCAMLA), 2009.
+</p>
+<p style="font-size:9pt;margin-top:8px;">
+  I understand that tipping off the subject(s) of this report is a criminal offence under Section 47
+  of POCAMLA, and that this report is confidential and must not be disclosed to any person other than
+  the Financial Reporting Centre.
+</p>
+
+<table class="sig-table" cellpadding="0" cellspacing="0">
+  <tr>
+    <td class="sig-cell">
+      <div class="sig-line">Money Laundering Reporting Officer (MLRO)<br/>Name: ___________________________</div>
+    </td>
+    <td class="sig-cell">
+      <div class="sig-line">Designation<br/>Title: ___________________________</div>
+    </td>
+    <td class="sig-cell">
+      <div class="sig-line">Date of Submission<br/>Date: ___________________________</div>
+    </td>
+  </tr>
+</table>
+
+<div class="note" style="margin-top:20px;">
+  STR Reference: <strong>{{ str_reference }}</strong> &mdash;
+  Generated by KelvoxComply on {{ generated_at }}.
+  Submit via FRC goAML Portal: <em>https://goaml.frc.go.ke</em>.
+  Retain a copy of this report for a minimum of 7 years per POCAMLA requirements.
+</div>
+
+</body>
+</html>

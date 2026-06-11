@@ -1,0 +1,49 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --kv-orange:  #F97316;
+  --kv-dark:    #1A1A1A;
+  --kv-gray:    #555555;
+  --kv-light:   #F5F5F5;
+  --kv-white:   #FFFFFF;
+  --kv-green:   #059669;
+  --kv-warn:    #EA580C;
+  --kv-danger:  #DC2626;
+  --kv-blue:    #185FA5;
+  --kv-border:  #F0F0F0;
+  --kv-muted:   #888888;
+  --kv-wa:      #25D366;
+
+  font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+  font-size: 14px;
+  color: var(--kv-dark);
+  background: var(--kv-light);
+  color-scheme: light;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body { margin: 0; }
+
+#root { min-height: 100vh; }
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+  color: var(--kv-dark);
+  margin: 0;
+}
+
+p { margin: 0; }
+
+button, input, select, textarea {
+  font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+}
+
+/* Focus ring */
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--kv-orange) !important;
+  box-shadow: 0 0 0 3px rgba(249,115,22,0.12);
+}

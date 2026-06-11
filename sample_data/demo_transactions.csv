@@ -1,0 +1,11 @@
+transaction_id,borrower_name,borrower_id,transaction_date,transaction_type,amount,channel,reference
+TXN001,Alice Wanjiku,32145678,2024-06-01,repayment,5000,mpesa,MP240601001
+TXN002,Peter Kamau,32567890,2024-06-01,repayment,8000,mpesa,MP240601002
+TXN003,Unknown Depositor,,2024-06-02,deposit,1200000,cash,CASH240602001
+TXN004,Mary Achieng,31234567,2024-06-02,repayment,950000,bank_transfer,BT240602001
+TXN005,John Njoroge,30987654,2024-06-03,disbursement,120000,bank_transfer,BT240603001
+TXN006,Faith Muthoni,33456789,2024-06-03,repayment,3000,mpesa,MP240603001
+TXN007,Rapid Trader,39000001,2024-06-04,deposit,500000,cash,CASH240604001
+TXN008,Rapid Trader,39000001,2024-06-04,withdrawal,500000,cash,CASH240604002
+TXN009,Rapid Trader,39000001,2024-06-04,deposit,500000,cash,CASH240604003
+TXN010,Grace Wambua,35678901,2024-06-05,repayment,6000,mpesa,MP240605001

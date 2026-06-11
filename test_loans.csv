@@ -1,0 +1,11 @@
+loan_id,borrower_name,loan_amount,disbursement_date,due_date,outstanding_balance,days_in_arrears,loan_status,loan_officer,product_type
+L001,Jane Wanjiku,50000,2024-01-15,2024-07-15,45000,0,active,Peter Kamau,Group Loan
+L002,John Mwangi,80000,2024-02-01,2024-08-01,72000,0,active,Mary Achieng,Individual Loan
+L003,Grace Otieno,30000,2023-10-01,2024-04-01,28000,95,npl,Peter Kamau,Group Loan
+L004,Samuel Njoroge,120000,2024-03-10,2024-09-10,110000,0,active,Mary Achieng,SME Loan
+L005,Faith Wambui,25000,2023-11-15,2024-05-15,20000,65,npl,Peter Kamau,Group Loan
+L006,David Omondi,60000,2024-01-20,2024-07-20,55000,35,active,Mary Achieng,Individual Loan
+L007,Ruth Muthoni,40000,2023-09-01,2024-03-01,0,0,written_off,Peter Kamau,Group Loan
+L008,James Kipchoge,90000,2024-04-01,2024-10-01,88000,0,active,Mary Achieng,SME Loan
+L009,Alice Njoki,35000,2024-02-15,2024-08-15,33000,0,active,Peter Kamau,Individual Loan
+L010,Michael Otieno,70000,2023-12-01,2024-06-01,65000,10,active,Mary Achieng,SME Loan

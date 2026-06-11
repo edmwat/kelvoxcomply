@@ -1,0 +1,12 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+pandas
+xhtml2pdf
+python-multipart
+pydantic-settings
+python-jose[cryptography]
+passlib
+bcrypt==4.0.1
+python-dateutil
+jinja2

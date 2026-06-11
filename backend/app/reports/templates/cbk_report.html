@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  @page { size: A4; margin: 18mm 16mm 20mm 16mm; }
+
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 9.5pt;
+    color: #1a1a1a;
+    line-height: 1.45;
+  }
+
+  h1 { font-size: 14pt; color: #003580; margin-bottom: 4px; margin-top: 0; }
+  h2 { font-size: 11pt; color: #003580; border-bottom: 1px solid #c8d8f0;
+       padding-bottom: 3px; margin: 20px 0 10px; }
+  h3 { font-size: 9.5pt; color: #333; margin: 14px 0 6px; }
+  p  { margin: 0 0 8px; }
+
+  /* ── Header banner ── */
+  .header-table { width: 100%; border-bottom: 3px solid #003580;
+                  margin-bottom: 14px; padding-bottom: 8px; }
+  .brand { font-size: 11pt; font-weight: bold; color: #003580; }
+  .meta  { font-size: 8pt; color: #555; text-align: right; }
+
+  /* ── Info grid ── */
+  .info-table { width: 100%; border-collapse: collapse; margin-bottom: 14px;
+                background: #f4f7fc; border: 1px solid #c8d8f0; }
+  .info-table td { padding: 5px 10px; border-bottom: 1px solid #e0e8f5; }
+  .info-label { font-weight: bold; width: 38%; color: #003580; }
+
+  /* ── KPI strip — plain table ── */
+  .kpi-table { width: 100%; border-collapse: collapse; margin-bottom: 14px; }
+  .kpi-cell  { border: 1px solid #c8d8f0; padding: 8px 10px;
+               background: #ffffff; vertical-align: top; }
+  .kpi-cell-alert { border: 1px solid #ffc107; padding: 8px 10px;
+                    background: #fff3cd; vertical-align: top; }
+  .kpi-label { font-size: 7.5pt; color: #555; }
+  .kpi-value { font-size: 13pt; font-weight: bold; color: #003580; }
+  .kpi-value-alert { font-size: 13pt; font-weight: bold; color: #856404; }
+  .kpi-sub   { font-size: 7pt; color: #777; }
+
+  /* ── Data tables ── */
+  .data-table { width: 100%; border-collapse: collapse; margin-bottom: 14px;
+                font-size: 8.5pt; }
+  .data-table thead tr { background: #003580; color: #ffffff; }
+  .data-table thead th { padding: 6px 8px; text-align: left; font-weight: bold; }
+  .data-table tbody tr.even { background: #f4f7fc; }
+  .data-table tbody tr.odd  { background: #ffffff; }
+  .data-table td  { padding: 5px 8px; border-bottom: 1px solid #e8eef8; }
+  .data-table tfoot td { background: #e8eef8; font-weight: bold;
+                         border-top: 2px solid #003580; }
+  .right  { text-align: right; }
+  .center { text-align: center; }
+  .red    { color: #c0392b; font-weight: bold; }
+  .amber  { color: #856404; }
+
+  /* ── NPL row colours ── */
+  .npl-row { background: #fff0f0; }
+  .wo-row  { background: #f5f5f5; color: #777; }
+
+  /* ── Page break ── */
+  .page-break { page-break-before: always; }
+
+  /* ── Signature block ── */
+  .sig-table { width: 100%; border-top: 1px dashed #999;
+               margin-top: 30px; padding-top: 12px; }
+  .sig-cell { vertical-align: top; width: 33%; padding-right: 20px; }
+  .sig-line { border-top: 1px solid #333; margin-top: 30px; font-size: 8pt;
+              color: #555; padding-top: 3px; }
+
+  /* ── Footer note ── */
+  .note { margin-top: 14px; font-size: 7.5pt; color: #777;
+          background: #f4f7fc; border-left: 3px solid #003580;
+          padding: 6px 10px; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<table class="header-table" cellpadding="0" cellspacing="0">
+  <tr>
+    <td>
+      <div class="brand">KelvoxComply</div>
+      <div style="font-size:7.5pt;color:#777;">AI-Powered Compliance &amp; Reporting</div>
+    </td>
+    <td class="meta">
+      Generated: {{ generated_at }}<br/>
+      Reporting Period: {{ period_label }}
+    </td>
+  </tr>
+</table>
+
+<h1>CBK Prudential Return &mdash; Portfolio Performance Report</h1>
+<p style="font-size:8.5pt;color:#555;">
+  Prepared in accordance with the Central Bank of Kenya Microfinance Act requirements.
+</p>
+
+<!-- MFI PARTICULARS -->
+<table class="info-table" cellpadding="0" cellspacing="0">
+  <tr><td class="info-label">Institution Name</td><td>{{ mfi_name }}</td></tr>
+  <tr><td class="info-label">CBK License Number</td><td>{{ cbk_license }}</td></tr>
+  <tr><td class="info-label">Contact Email</td><td>{{ contact_email }}</td></tr>
+  <tr><td class="info-label">Reporting Date</td><td>{{ report_date }}</td></tr>
+  <tr><td class="info-label">Total Active Loan Officers</td><td>{{ total_officers }}</td></tr>
+</table>
+
+
+<!-- SECTION 1 — KEY METRICS -->
+<h2>Section 1 &mdash; Key Portfolio Metrics</h2>
+
+<table class="kpi-table" cellpadding="0" cellspacing="4">
+  <tr>
+    <td class="kpi-cell">
+      <div class="kpi-label">Total Active Loans</div>
+      <div class="kpi-value">{{ total_loans }}</div>
+    </td>
+    <td class="kpi-cell">
+      <div class="kpi-label">Gross Loan Portfolio</div>
+      <div class="kpi-value">{{ total_portfolio_fmt }}</div>
+      <div class="kpi-sub">KES</div>
+    </td>
+    <td class="kpi-cell">
+      <div class="kpi-label">Outstanding Balance</div>
+      <div class="kpi-value">{{ total_outstanding_fmt }}</div>
+      <div class="kpi-sub">KES</div>
+    </td>
+    <td class="{{ 'kpi-cell-alert' if npl_rate >= 5 else 'kpi-cell' }}">
+      <div class="kpi-label">NPL Ratio</div>
+      <div class="{{ 'kpi-value-alert' if npl_rate >= 5 else 'kpi-value' }}">{{ npl_rate }}%</div>
+      <div class="kpi-sub">CBK threshold: 5%</div>
+    </td>
+    <td class="{{ 'kpi-cell-alert' if arrears_90 > 0 else 'kpi-cell' }}">
+      <div class="kpi-label">90+ Day Arrears</div>
+      <div class="{{ 'kpi-value-alert' if arrears_90 > 0 else 'kpi-value' }}">{{ arrears_90 }}</div>
+      <div class="kpi-sub">loans</div>
+    </td>
+    <td class="kpi-cell">
+      <div class="kpi-label">Write-offs</div>
+      <div class="kpi-value">{{ written_off }}</div>
+      <div class="kpi-sub">{{ write_off_amount_fmt }} KES</div>
+    </td>
+  </tr>
+</table>
+
+<h3>Arrears Ageing Schedule</h3>
+<table class="data-table" cellpadding="0" cellspacing="0">
+  <thead>
+    <tr>
+      <th>Arrears Band</th>
+      <th class="right">No. of Loans</th>
+      <th class="right">Outstanding Balance (KES)</th>
+      <th class="right">% of Portfolio</th>
+      <th>CBK Classification</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr class="odd">
+      <td>Current (0&ndash;29 days)</td>
+      <td class="right">{{ current_count }}</td>
+      <td class="right">{{ current_balance_fmt }}</td>
+      <td class="right">{{ current_pct }}%</td>
+      <td>Performing</td>
+    </tr>
+    <tr class="even">
+      <td>Watch (30&ndash;59 days)</td>
+      <td class="right">{{ arr30_count }}</td>
+      <td class="right">{{ arr30_balance_fmt }}</td>
+      <td class="right">{{ arr30_pct }}%</td>
+      <td class="amber">Watch</td>
+    </tr>
+    <tr class="odd">
+      <td>Substandard (60&ndash;89 days)</td>
+      <td class="right">{{ arr60_count }}</td>
+      <td class="right">{{ arr60_balance_fmt }}</td>
+      <td class="right">{{ arr60_pct }}%</td>
+      <td class="amber">Substandard</td>
+    </tr>
+    <tr class="even">
+      <td>Doubtful (90&ndash;179 days)</td>
+      <td class="right">{{ arr90_count }}</td>
+      <td class="right">{{ arr90_balance_fmt }}</td>
+      <td class="right">{{ arr90_pct }}%</td>
+      <td class="red">Doubtful</td>
+    </tr>
+    <tr class="odd">
+      <td>Loss (180+ days)</td>
+      <td class="right">{{ arr180_count }}</td>
+      <td class="right">{{ arr180_balance_fmt }}</td>
+      <td class="right">{{ arr180_pct }}%</td>
+      <td class="red">Loss</td>
+    </tr>
+  </tbody>
+  <tfoot>
+    <tr>
+      <td>TOTAL</td>
+      <td class="right">{{ total_loans }}</td>
+      <td class="right">{{ total_outstanding_fmt }}</td>
+      <td class="right">100%</td>
+      <td></td>
+    </tr>
+  </tfoot>
+</table>
+
+
+<!-- SECTION 2 — NPL SCHEDULE -->
+<div class="page-break"></div>
+<h2>Section 2 &mdash; Non-Performing Loan Schedule</h2>
+<p style="font-size:8pt;color:#555;">
+  CBK definition: loans with principal or interest outstanding for 90+ days.
+  Provisioning required per CBK Prudential Guidelines.
+</p>
+
+<table class="data-table" cellpadding="0" cellspacing="0">
+  <thead>
+    <tr>
+      <th>Loan ID</th>
+      <th>Borrower</th>
+      <th>National ID</th>
+      <th class="right">Principal (KES)</th>
+      <th class="right">Outstanding (KES)</th>
+      <th class="right">Days in Arrears</th>
+      <th>Classification</th>
+      <th>Loan Officer</th>
+      <th>Product</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for loan in npl_loans %}
+    <tr class="{{ 'wo-row' if loan.loan_status == 'written_off' else 'npl-row' }}">
+      <td>{{ loan.loan_id }}</td>
+      <td>{{ loan.borrower_name }}</td>
+      <td>{{ loan.borrower_id or '&mdash;' }}</td>
+      <td class="right">{{ "{:,.0f}".format(loan.loan_amount) }}</td>
+      <td class="right">{{ "{:,.0f}".format(loan.outstanding_balance) }}</td>
+      <td class="right red">{{ loan.days_in_arrears }}</td>
+      <td class="red">{{ loan.cbk_classification }}</td>
+      <td>{{ loan.loan_officer or '&mdash;' }}</td>
+      <td>{{ loan.product_type or '&mdash;' }}</td>
+    </tr>
+    {% endfor %}
+    {% if not npl_loans %}
+    <tr><td colspan="9" class="center" style="color:#27ae60;font-weight:bold;">No non-performing loans &mdash; portfolio is fully performing.</td></tr>
+    {% endif %}
+  </tbody>
+  {% if npl_loans %}
+  <tfoot>
+    <tr>
+      <td colspan="3">NPL TOTAL</td>
+      <td class="right">{{ "{:,.0f}".format(npl_principal_total) }}</td>
+      <td class="right">{{ "{:,.0f}".format(npl_balance_total) }}</td>
+      <td colspan="4"></td>
+    </tr>
+  </tfoot>
+  {% endif %}
+</table>
+
+<div class="note">
+  <strong>Provisioning Note:</strong>
+  Doubtful loans (90&ndash;179 days) require 50% provision.
+  Loss loans (180+ days) require 100% provision per CBK Prudential Guidelines 2013 (revised 2023).
+  Total estimated provision required: <strong>KES {{ provision_required_fmt }}</strong>.
+</div>
+
+
+<!-- SECTION 3 — LOAN OFFICER PERFORMANCE -->
+<h2>Section 3 &mdash; Loan Officer Portfolio Summary</h2>
+
+<table class="data-table" cellpadding="0" cellspacing="0">
+  <thead>
+    <tr>
+      <th>Loan Officer</th>
+      <th class="right">Active Loans</th>
+      <th class="right">Portfolio (KES)</th>
+      <th class="right">NPL Count</th>
+      <th class="right">NPL Rate</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for officer in officer_rows %}
+    <tr class="{{ 'even' if loop.index is even else 'odd' }}">
+      <td>{{ officer.name }}</td>
+      <td class="right">{{ officer.loans }}</td>
+      <td class="right">{{ "{:,.0f}".format(officer.portfolio) }}</td>
+      <td class="right {{ 'red' if officer.npl > 0 else '' }}">{{ officer.npl }}</td>
+      <td class="right {{ 'red' if officer.npl_rate >= 10 else ('amber' if officer.npl_rate >= 5 else '') }}">
+        {{ officer.npl_rate }}%
+      </td>
+      <td class="{{ 'red' if officer.npl_rate >= 10 else ('amber' if officer.npl_rate >= 5 else '') }}">
+        {{ 'High Risk' if officer.npl_rate >= 10 else ('Watch' if officer.npl_rate >= 5 else 'Satisfactory') }}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+
+<!-- SECTION 4 — PRODUCT BREAKDOWN -->
+<h2>Section 4 &mdash; Portfolio by Product Type</h2>
+
+<table class="data-table" cellpadding="0" cellspacing="0">
+  <thead>
+    <tr>
+      <th>Product Type</th>
+      <th class="right">No. of Loans</th>
+      <th class="right">Gross Portfolio (KES)</th>
+      <th class="right">% of Total Portfolio</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for product in product_rows %}
+    <tr class="{{ 'even' if loop.index is even else 'odd' }}">
+      <td>{{ product.name }}</td>
+      <td class="right">{{ product.loans }}</td>
+      <td class="right">{{ "{:,.0f}".format(product.portfolio) }}</td>
+      <td class="right">{{ product.pct }}%</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+  <tfoot>
+    <tr>
+      <td>TOTAL</td>
+      <td class="right">{{ total_loans }}</td>
+      <td class="right">{{ total_portfolio_fmt }}</td>
+      <td class="right">100%</td>
+    </tr>
+  </tfoot>
+</table>
+
+
+<!-- CERTIFICATION -->
+<div class="page-break"></div>
+<h2>Certification</h2>
+<p style="font-size:9pt;">
+  I/We, the undersigned authorised officers of <strong>{{ mfi_name }}</strong>, hereby certify that
+  the information contained in this return is true, accurate and complete to the best of our knowledge and
+  belief, and that the institution has complied with all applicable provisions of the Microfinance Act,
+  Cap. 493D and the Central Bank of Kenya Prudential Guidelines.
+</p>
+
+<table class="sig-table" cellpadding="0" cellspacing="0">
+  <tr>
+    <td class="sig-cell">
+      <div class="sig-line">Chief Executive Officer / Managing Director<br/>Name: ___________________________</div>
+    </td>
+    <td class="sig-cell">
+      <div class="sig-line">Chief Finance Officer<br/>Name: ___________________________</div>
+    </td>
+    <td class="sig-cell">
+      <div class="sig-line">Date of Submission<br/>Date: ___________________________</div>
+    </td>
+  </tr>
+</table>
+
+<div class="note" style="margin-top:24px;">
+  This report was automatically generated by <strong>KelvoxComply</strong> on {{ generated_at }}.
+  Data source: loan book upload dated {{ upload_date }}.
+  Verify all figures against source records before submission to CBK.
+</div>
+
+</body>
+</html>
